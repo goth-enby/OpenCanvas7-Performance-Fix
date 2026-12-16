@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" role="img" aria-labelledby="chart-title chart-desc">
+  <title id="chart-title">openCanvas 7.0.25 Verified Blur CPU Saturation, Effect Scaling, and Below Normal Trade-Offs</title>
+  <desc id="chart-desc">Three-panel summary chart of zero-drop WPR measurements on unmodified openCanvas 7.0.25 (16 logical processors): Panel 1 compares Pen 150 px (3.8% CPU) vs Blur 25 px E100 (89.8% CPU, 72.2% kernel wait), Blur 150 px Painted (89.0% CPU), and Blur 150 px Empty Transparent Layer (89.6% CPU). Panel 2 shows Blur 150 px post-release decay dropping from 1768 ms at Effect 100 to 310 ms (-82.5%) at Effect 10. Panel 3 shows Below Normal priority cutting foreground work p95 from 14.2 ms to 2.7 ms (-81.0%) while increasing post-release decay from 1695 ms to 2014 ms (+18.8%).</desc>
+  <style>
+    .bg { fill: #F8FAFC; }
+    .card { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1; rx: 8; }
+    .hdr { fill: #18344E; }
+    .hdr-txt { fill: #FFFFFF; font: 700 15px "Segoe UI", Arial, sans-serif; }
+    .sub-txt { fill: #E2E8F0; font: 400 11px "Segoe UI", Arial, sans-serif; }
+    .p-title { fill: #0F172A; font: 700 13px "Segoe UI", Arial, sans-serif; }
+    .lbl { fill: #1E293B; font: 600 11px "Segoe UI", Arial, sans-serif; }
+    .val { fill: #0F172A; font: 700 11px "Segoe UI", Arial, sans-serif; }
+    .muted { fill: #475569; font: 400 10px "Segoe UI", Arial, sans-serif; }
+    .track { fill: #E2E8F0; rx: 3; }
+    .bar-kern { fill: #B45309; }
+    .bar-app { fill: #1D4ED8; }
+    .bar-ok { fill: #0F766E; }
+    .bar-warn { fill: #991B1B; }
+    .bar-base { fill: #475569; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="980" height="420"/>
+  <rect class="hdr" x="0" y="0" width="980" height="54"/>
+  <text class="hdr-txt" x="20" y="24">openCanvas 7.0.25 — Verified Zero-Drop Benchmark Summary ([Live oC7.exe])</text>
+  <text class="sub-txt" x="20" y="42">Reference host: 8C/16T Windows 11 x64 · 1080x1790 disposable canvas · Unmodified retail oC7.exe · Maintainer: goth-enby</text>
+
+  <!-- Panel 1: Workload CPU & Kernel/App Split -->
+  <rect class="card" x="16" y="70" width="310" height="316"/>
+  <text class="p-title" x="30" y="94">1. Draw CPU % of 16 LPs (Normal, 0xFFFF)</text>
+  <text class="muted" x="30" y="110">Blue = oC7.exe compute · Amber = ntoskrnl.exe wait</text>
+
+  <text class="lbl" x="30" y="138">Pen 150 px (Control, 0 ms decay)</text>
+  <rect class="track" x="30" y="144" width="210" height="18"/>
+  <rect class="bar-ok" x="30" y="144" width="9" height="18" rx="3"/>
+  <text class="val" x="248" y="157">3.8%</text>
+
+  <text class="lbl" x="30" y="186">Blur 25 px E100 (72.2% kernel wait)</text>
+  <rect class="track" x="30" y="192" width="210" height="18"/>
+  <rect class="bar-app" x="30" y="192" width="43" height="18"/>
+  <rect class="bar-kern" x="73" y="192" width="146" height="18"/>
+  <text class="val" x="248" y="205">89.8%</text>
+
+  <text class="lbl" x="30" y="234">Blur 150 px E100 Painted (76.6% app)</text>
+  <rect class="track" x="30" y="240" width="210" height="18"/>
+  <rect class="bar-app" x="30" y="240" width="143" height="18"/>
+  <rect class="bar-kern" x="173" y="240" width="44" height="18"/>
+  <text class="val" x="248" y="253">89.0%</text>
+
+  <text class="lbl" x="30" y="282">Blur 150 px E100 Empty Layer (77.0% app)</text>
+  <rect class="track" x="30" y="288" width="210" height="18"/>
+  <rect class="bar-app" x="30" y="288" width="145" height="18"/>
+  <rect class="bar-kern" x="175" y="288" width="43" height="18"/>
+  <text class="val" x="248" y="301">89.6%</text>
+
+  <text class="muted" x="30" y="336">• 15 fixed active workers on all Blur sizes</text>
+  <text class="muted" x="30" y="352">• Empty transparent layer is NOT skipped</text>
+  <text class="muted" x="30" y="368">• 0.00% hardware GPU usage (pure CPU + GDI)</text>
+
+  <!-- Panel 2: Effect Scaling -->
+  <rect class="card" x="338" y="70" width="310" height="316"/>
+  <text class="p-title" x="352" y="94">2. Blur 150 px Effect Scaling (Only CPU Cut)</text>
+  <text class="muted" x="352" y="110">Post-release decay ms (and Window CPU delta)</text>
+
+  <text class="lbl" x="352" y="138">Effect 100 (Baseline · 79.5 s CPU)</text>
+  <rect class="track" x="352" y="144" width="200" height="18"/>
+  <rect class="bar-warn" x="352" y="144" width="200" height="18" rx="3"/>
+  <text class="val" x="558" y="157">1,768 ms</text>
+
+  <text class="lbl" x="352" y="186">Effect 50 (-13.8% CPU · -28.1% decay)</text>
+  <rect class="track" x="352" y="192" width="200" height="18"/>
+  <rect class="bar-kern" x="352" y="192" width="144" height="18" rx="3"/>
+  <text class="val" x="558" y="205">1,271 ms</text>
+
+  <text class="lbl" x="352" y="234">Effect 25 (-26.6% CPU · -68.7% decay)</text>
+  <rect class="track" x="352" y="240" width="200" height="18"/>
+  <rect class="bar-app" x="352" y="240" width="63" height="18" rx="3"/>
+  <text class="val" x="558" y="253">554 ms</text>
+
+  <text class="lbl" x="352" y="282">Effect 10 (-33.7% CPU · -82.5% decay)</text>
+  <rect class="track" x="352" y="288" width="200" height="18"/>
+  <rect class="bar-ok" x="352" y="288" width="35" height="18" rx="3"/>
+  <text class="val" x="558" y="301">310 ms</text>
+
+  <text class="muted" x="352" y="336">• Clean isolated zero-drop WPR captures (n=1/step)</text>
+  <text class="muted" x="352" y="352">• Genuinely cuts CPU compute and brush lag</text>
+  <text class="muted" x="352" y="368">• Available today without external software</text>
+
+  <!-- Panel 3: Below Normal Isolated Trade-Off -->
+  <rect class="card" x="660" y="70" width="304" height="316"/>
+  <text class="p-title" x="674" y="94">3. Below Normal Trade-Off (n=3 AB/BA Pairs)</text>
+  <text class="muted" x="674" y="110">Isolated Blur 25 px E100 · Full 0xFFFF Affinity</text>
+
+  <text class="lbl" x="674" y="142">Foreground App Work p95 (Lower = Better)</text>
+  <text class="muted" x="674" y="158">Normal:</text>
+  <rect class="track" x="742" y="148" width="145" height="14"/>
+  <rect class="bar-base" x="742" y="148" width="145" height="14" rx="2"/>
+  <text class="val" x="894" y="159">14.2 ms</text>
+
+  <text class="muted" x="674" y="178">BelowNormal:</text>
+  <rect class="track" x="742" y="168" width="145" height="14"/>
+  <rect class="bar-ok" x="742" y="168" width="28" height="14" rx="2"/>
+  <text class="val" x="894" y="179">2.7 ms</text>
+  <text class="lbl" x="674" y="198" style="fill:#0F766E;">Benefit: -81.0% foreground contention</text>
+
+  <text class="lbl" x="674" y="234">Post-Release Blur Decay (Lower = Better)</text>
+  <text class="muted" x="674" y="250">Normal:</text>
+  <rect class="track" x="742" y="240" width="145" height="14"/>
+  <rect class="bar-base" x="742" y="240" width="122" height="14" rx="2"/>
+  <text class="val" x="894" y="251">1,695 ms</text>
+
+  <text class="muted" x="674" y="270">BelowNormal:</text>
+  <rect class="track" x="742" y="260" width="145" height="14"/>
+  <rect class="bar-kern" x="742" y="260" width="145" height="14" rx="2"/>
+  <text class="val" x="894" y="271">2,014 ms</text>
+  <text class="lbl" x="674" y="290" style="fill:#B45309;">Trade-off: +18.8% decay · 0% CPU cut</text>
+
+  <text class="muted" x="674" y="336">• Must be set at launch (pre-init CreateProcessW)</text>
+  <text class="muted" x="674" y="352">• Runtime SetPriorityClass is REJECTED (hang risk)</text>
+  <text class="muted" x="674" y="368">• Earlier contaminated CPU-cut claims retracted</text>
+
+  <text class="muted" x="16" y="406">Source: Unmodified openCanvas 7.0.25 zero-drop WPR/ETW profiling (goth-enby). Does not represent synthetic model or GPU prototype data.</text>
+</svg>
