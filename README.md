@@ -1,8 +1,8 @@
 # openCanvas 7 Performance Fix & Companion
 
-> **Unofficial Community Project:** This is an independent personal community project developed and maintained by **Bethany**. It is **not affiliated with, endorsed by, or supported by PGN Inc. (portalgraphics)** or the developers of openCanvas.
+> **Unofficial Community Project:** This is an independent personal community project developed and maintained by **goth-enby**. It is **not affiliated with, endorsed by, or supported by PGN Inc. (portalgraphics)** or the developers of openCanvas.
 >
-> **Current Release Status:** **No executable is publicly released yet.** The Performance Companion is currently undergoing refinement and distribution auditing. Binary modification or patching of `openCanvas 7` is permanently **out of scope (NO-GO)**.
+> **Current Release Status:** **No executable is publicly released yet.** The Performance Companion is currently undergoing validation and distribution auditing. Binary modification or patching of `openCanvas 7` is permanently **out of scope (NO-GO)**.
 
 ---
 
@@ -71,8 +71,20 @@ The **OpenCanvas 7 Performance Companion** is a lightweight, standalone Windows 
 ## Current Development Status
 
 - **Public Repository Initialized:** Introductory documentation and funding metadata established.
-- **Performance Companion:** Undergoing architectural refinement (background polling overhead optimization targeting `<0.05%` steady-state CPU, multi-topology compatibility, configurable install path, and accessibility/DPI verification).
+- **Performance Companion:** Undergoing reliability, accessibility, stylus compatibility, and multi-topology validation (background polling overhead verified below `<0.05%` steady-state CPU on the reference host).
 - **Public Executable Release:** **Not yet publicly released.** Pre-built executables and the curated public research archive will only be published after completing a full distribution, licensing, and privacy audit.
+
+### Development Transparency
+
+This project is independently directed and maintained by goth-enby.
+
+Artificial intelligence tools were used extensively throughout development, including software implementation, performance profiling, experimental research, automated testing and technical documentation.
+
+Development objectives, design requirements and release decisions are directed by a human maintainer.
+
+Experimental findings are supported by documented measurements and reproducible testing procedures wherever possible. AI-generated implementations and conclusions remain subject to review, verification and correction.
+
+This project provides practical assistance to the openCanvas community through transparent research and freely available software.
 
 ---
 
@@ -103,7 +115,7 @@ The **OpenCanvas 7 Performance Companion** is a lightweight, standalone Windows 
 
 ## Unofficial Project Disclaimer & Third-Party Notices
 
-This is an **unofficial personal community project** developed and maintained by **Bethany**, unaffiliated with, unsponsored by, and unendorsed by **PGN Inc. (portalgraphics)** or the developers of openCanvas.
+This is an **unofficial personal community project** developed and maintained by **goth-enby**, unaffiliated with, unsponsored by, and unendorsed by **PGN Inc. (portalgraphics)** or the developers of openCanvas.
 
 - "openCanvas" is a trademark of PGN Inc. (portalgraphics).
 - Windows, Direct3D, and DirectX are trademarks of Microsoft Corporation.
