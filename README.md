@@ -1,6 +1,6 @@
 # openCanvas 7 Performance Fix & Companion
 
-> **Unofficial Community Project:** This is an independent personal community project developed and maintained by **goth-enby**. It is **not affiliated with, endorsed by, or supported by PGN Inc. (portalgraphics)** or the developers of openCanvas.
+> **Unofficial Community Project:** This is just my own community project I wanted to look into. It is **not affiliated with, endorsed by, or supported by PGN Inc. (portalgraphics)** or the developers of openCanvas.
 >
 > **Current Release Status:** **Research documentation and independently authored plain-text source code are now published in this repository.** **No pre-built executable (`.exe`) or portable ZIP release is published yet**—binary distribution remains held pending completion or formal disposition of 13 manual verification items ([Outstanding Manual Verification Register](docs/MANUAL_VERIFICATION_REGISTER.md)) and separate release authorization. Binary modification or patching of `openCanvas 7` is permanently **out of scope (`NO-GO`)**.
 
