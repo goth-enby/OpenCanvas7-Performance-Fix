@@ -1,18 +1,20 @@
 # openCanvas 7 Performance Fix & Companion
 
-> **Unofficial Community Project:** This is just my own community project I wanted to look into. It is **not affiliated with, endorsed by, or supported by PGN Inc. (portalgraphics)** or the developers of openCanvas.
->
-> **Current Release Status:** **Research documentation and independently authored plain-text source code are now published in this repository.** **No pre-built executable (`.exe`) or portable ZIP release is published yet**—binary distribution remains held pending completion or formal disposition of 13 manual verification items ([Outstanding Manual Verification Register](docs/MANUAL_VERIFICATION_REGISTER.md)) and separate release authorization. Binary modification or patching of `openCanvas 7` is permanently **out of scope (`NO-GO`)**.
+If the Blur brush keeps working after you lift your pen, try lowering **Effect from 100 to 25** on a copy of your layer. Try **10** if the brush still lags. Lower settings change the strength of the blur, so check the result before continuing.
 
----
+[Artist’s troubleshooting guide](docs/TROUBLESHOOTING_GUIDE.md) · [Companion user guide](docs/COMPANION_USER_GUIDE.md) · [Research findings](docs/EXECUTIVE_SUMMARY.md)
 
-## Project Overview
+## What’s available as of 18 December 2026?
 
-**openCanvas 7 Performance Fix** is an independent, non-invasive engineering research collection and mitigation utility investigating severe multi-core CPU saturation, post-stroke backlog, and thread-synchronization instability observed when using the **Blur** brush in **openCanvas 7.0.25** (64-bit Windows).
+| Item | Status |
+| --- | --- |
+| Research and troubleshooting guides | [Published](docs/INDEX.md) |
+| Performance Companion v0.2.0-rc2 for Windows | [Source code](src/OC7Companion.cs) and [build instructions](docs/BUILD.md) available |
+| Ready-to-run EXE or portable ZIP | On hold. All [13 manual checks](docs/MANUAL_VERIFICATION_REGISTER.md) remain pending. Release also requires maintainer approval. |
 
-Every finding in this repository is grounded in read-only, zero-drop Windows Performance Recorder (`wpr.exe` / ETW) profiling, controlled isolation auditing, and clearly separated clean-room standalone experiments—without modifying retail binaries, injecting code, altering drivers, or bypassing licensing.
+The Companion can launch openCanvas with a lower scheduling priority to keep other apps responsive. The brush can take longer to finish processing. **Keep all CPU cores available and avoid changing priority mid-stroke.** Both changes to processor affinity and mid-stroke priority adjustments caused freezes in testing.
 
-**Important:** This project has **not** repaired openCanvas's underlying brush engine. The **OpenCanvas 7 Performance Companion** is a strictly read-only monitoring and pre-initialization launch **mitigation utility**, not an internal patch.
+This unofficial community project investigates Blur lag in **openCanvas 7.0.25 on 64-bit Windows**. The Companion leaves the original program and its brush engine unchanged. PGN Inc. (portalgraphics) has no affiliation with this project.
 
 ---
 
@@ -68,7 +70,7 @@ Measured on an 8-core / 16-thread Windows 11 reference system (`1080 × 1790 px`
 
 ## Performance Companion Overview (Mitigation Utility)
 
-The **OpenCanvas 7 Performance Companion** (`v0.2.0-rc2`, experimental release candidate, not yet publicly distributed) is a free, zero-dependency, non-administrator Windows desktop mitigation utility built exclusively around safe, verified practices:
+The **OpenCanvas 7 Performance Companion** (`v0.2.0-rc2`, experimental release candidate, available as source) is a free, zero-dependency, non-administrator Windows desktop mitigation utility built exclusively around safe, verified practices:
 
 - **Safe Pre-Initialization Launch Profiles:** `Standard` (`Normal`, full affinity) and `Multitasking` (`Below Normal`, full affinity) applied via `CreateProcessW` *before* openCanvas initializes (and automatically blocked if the companion itself inherited restricted processor affinity).
 - **Ultra-Lightweight Read-Only Telemetry:** Verified at **`0.03998%`** average steady-state CPU over a 5-minute live endurance run (`< 0.05%` target), `0.062 ms` average UI responsiveness, zero handle leaks, and dynamic multi-topology processor detection.
@@ -77,7 +79,7 @@ The **OpenCanvas 7 Performance Companion** (`v0.2.0-rc2`, experimental release c
 
 ---
 
-## Current Development Status
+## Companion testing and release criteria
 
 - **Public Repository:** Research documentation (`docs/`) and independently authored plain-text source code (`src/OC7Companion.cs`, `research-prototypes/*.cs`) are published.
 - **Performance Companion (`v0.2.0-rc2`):** Source code is available for inspection and self-building ([BUILD.md](docs/BUILD.md)), validated as **`CONDITIONALLY READY`** (`15/15` automated reliability checks PASS, 5-minute endurance `< 0.05%` CPU PASS), pending **13 manual verification items** ([Outstanding Manual Verification Register](docs/MANUAL_VERIFICATION_REGISTER.md)) covering physical stylus input, Narrator/NVDA, live OS scaling/High Contrast, physical sleep/resume, and live elevated targets.
