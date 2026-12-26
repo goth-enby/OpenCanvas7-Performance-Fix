@@ -1,4 +1,40 @@
 # openCanvas 7 Performance Fix & Companion
+### • Introduction
+I'm just going to be dead ass with you: <ins>**This CPU-hogging mystery has been bothering me for damn near a decade.**</ins> (lol)
+
+I'm an artist/graphic designer first and foremost, so getting into the technical specifics to understand the programming behind OpenCanvas 7’s blur tool issue was outside of my scope (unless I wanted a *massive* career change).
+
+But here we are now with the advancement of AI and vibecoding, and I saw an opportunity to investigate a mystery with the help of Codex and Gemini.
+
+
+
+### • In case you need a lore refresher 
+OpenCanvas 7 is an illustration tool by PGN Inc, but it's been largely abandoned since the last update, 7.0.25, was published in 2019. 
+
+The company seems to be [somewhat active](https://www.portalgraphics.net/en/oc/purchase/) since they've done partnerships with XP-Pen, so what's going on behind the scenes is beyond me.
+
+The program clearly has kinks to work out, but the biggest issue being the blur tool brush CPU usage (_bruh, there's even a [youtube video](https://youtu.be/y_AfLezk-Pk)_) that remained unsolved…
+
+### • ...well, until now (for the most part)
+With the use of Codex and Gemini, not only did I make a little companion app to alleviate the CPU issue (because apparently making a patch is a big no-no in the EULA*), but I also got them to dive into WHY behind it all.
+
+###### <p align="center"> \*_(openCanvas 7\eula.rtf) Section 2 — Modification and decompilation of Software 2.1 You may not modify, decompile, reverse engineer and disassemble all or any part of the Software._</p>
+
+The hope is that if PGN Inc doesn't have resources to dive head first into fixing the issue, this at least makes it waaay easier to implement something toward a hopefully 7.0.26 patch (_7 years later, but who's counting, right? lol_)
+
+This is a good chance to also get some feedback toward how the companion app works with different builds. And yes, even a Ryzen 9 6900HX (my computer’s APU) isn't safe from the clutches of OpenCanvas 7’s blur tool.
+
+### • Would I say it's safe to buy OpenCanvas 7 *now*?
+
+Professionally, no. Getting it for [free](https://www.xp-pen.com/free-drawing-software.html) is one thing, but you need to to understand you'll be buying abandoned ware, even if [Clip Studio Paint has found their infinite money glitch](https://gizmodo.com/clip-studio-paint-celsys-photoshop-1849442803) and Krita’s UI makes me want to pull my hair out.
+
+
+### • Astra, can you tell give a simple explanation of the blur tool problem for us meatbags?
+_<p align="center">"Imagine hiring thirteen people to paint a wall. Some keep asking, “Can I start yet?” That’s what we suspect happens with small blur brushes. Larger brushes give your CPU more pixels to blend. Even on transparent layers, CPU usage stayed high. Lowering the Effect setting from 100 to 25 cut CPU processing time by about 30%. The companion app lowers OpenCanvas’s priority in Windows so other programs stay responsive while you’re working on your illustration."</p>_
+
+Thank you, Astra. I shall now hand the mic over to you:
+
+---
 
 If the Blur brush keeps working after you lift your pen, try lowering **Effect from 100 to 25** on a copy of your layer. Try **10** if the brush still lags. Lower settings change the strength of the blur, so check the result before continuing.
 
